@@ -2,6 +2,7 @@ Firstly, let's show a raw transaction example here to give a basic idea about wh
 
 <details>
  <summary>A raw transaction data with 1 SingleInput and 2 Outputs (including 1 Change Output and 1 Non-Interactive Output)</summary>
+
 ```sh
 {
   "body": {
