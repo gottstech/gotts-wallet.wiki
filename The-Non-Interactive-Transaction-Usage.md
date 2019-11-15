@@ -1,7 +1,8 @@
-
 Firstly, let's show a raw transaction example here to give a basic idea about what this Non-Interactive Transaction looks like:
+
+<details>
+ <summary>A raw transaction data with 1 SingleInput and 2 Outputs (including 1 Change Output and 1 Non-Interactive Output)</summary>
 ```sh
-A raw transaction data with 1 SingleInput and 2 Outputs (including 1 Change Output and 1 Non-Interactive Output):
 {
   "body": {
     "inputs": [
@@ -51,6 +52,7 @@ A raw transaction data with 1 SingleInput and 2 Outputs (including 1 Change Outp
   }
 }
 ```
+</details>
 
 To create such kind of Non-Interactive Transaction, we need know an Address info of the receiver. Use `address` command to query the wallet address:
 ```sh
@@ -96,7 +98,7 @@ Command 'outputs' completed successfully
 ```
 
 ```sh
-# Checking command example
+# 'check' command example
 
 $ ./target/release/gotts-wallet --pass 338517 --floonet check
 1115 10:40:25 INFO - Using wallet configuration file at /Users/garyyu/.gotts/floo/gotts-wallet.toml
