@@ -55,6 +55,8 @@ Firstly, let's show a raw transaction example here to give a basic idea about wh
 ```
 </details>
 
+## Create a Non-Interactive Output
+
 To create such kind of Non-Interactive Transaction, we need know an Address info of the receiver. Use `address` command to query the wallet address:
 ```sh
 $ gotts-wallet --floonet address
@@ -139,4 +141,104 @@ Wallet Outputs - Account 'default' - Block Height: 112
 
 total displayed outputs: 2
 Command 'outputs' completed successfully
+```
+
+## Spend a Non-Interactive Output
+
+Suppose we have a Non-Interactive Output `098c206a346d829a8e46f55bb6cfd3fc404bc322952cd9a853b800e0c3951088df`:
+```sh
+$ curl -0 -XGET -u gotts:`cat ~/.gotts/floo/.api_secret`  http://127.0.0.1:13513/v1/chain/outputs/byids?id=098c206a346d829a8e46f55bb6cfd3fc404c322952cd9a853b800e0c3951088df
+[
+  {
+    "output": {
+      "features": {
+        "SigLocked": {
+          "locker": {
+            "p2pkh": "ab9926027c6c037c9629b5b78b647ab8fd43a6aeef76d1d16716c7d445a1e92f",
+            "pub_nonce": "02cd86fef6f5dc9781dbc119f992ae273a060625e8c589a65cfc52ebc3c6425333",
+            "secured_w": -85552299586497779,
+            "relative_lock_height": 1
+          }
+        }
+      },
+      "commit": "098c206a346d829a8e46f55bb6cfd3fc404bc322952cd9a853b800e0c3951088df",
+      "value": 3000000000000
+    },
+    "height": 182,
+    "mmr_index": 5
+  }
+]
+```
+
+To spend it (with an Interactive Transaction):
+```sh
+$ gotts-wallet --floonet send -d http://xx.xx.xx.xx:13515 300.00 -f
+1121 09:42:18 INFO - Using wallet configuration file at /Users/garyyu/.gotts/floo/gotts-wallet.toml
+1121 09:42:18 INFO - This is Gotts-Wallet version [0.0.2] (git v0.0.2-2-gd6e7a71), built for x86_64-apple-darwin by rustc 1.39.0 (4560ea788 2019-11-04).
+1121 09:42:18 INFO - A Wallet instance instantiated
+1121 09:42:18 INFO - Tx created: 300.000000000 gotts to http://xx.xx.xx.xx:13515 (strategy 'all')
+1121 09:42:18 INFO - Tx sent ok
+Command 'send' completed successfully
+```
+
+The raw transaction data:
+```sh
+{
+  "body": {
+    "inputs": [
+      {
+        "SingleInput": {
+          "features": "Plain",
+          "commit": "0870edd4139427fb3f2fe1901dc820dda59431aa9cf642ba01703468a1b8498117"
+        }
+      },
+      {
+        "InputsWithUnlocker": {
+          "inputs": [
+            {
+              "features": "SigLocked",
+              "commit": "098c206a346d829a8e46f55bb6cfd3fc404bc322952cd9a853b800e0c3951088df"
+            }
+          ],
+          "unlocker": {
+            "timestamp": "2019-11-21T01:42:18Z",
+            "sig": "de5f51170d2bd2bafa6f6223a13aa42ceb8e0b9a4296ee026732cf533670360b3557d8b6585b21fd7abf6552db6b0f0bd9dcf1f116760741acbd707aeaee19bb",
+            "pub_key": "035a37a4597c89b83fa6aa0470d80c6522435eaa3ddb28f08fe16ab2c4ede901fb"
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "features": {
+          "Plain": {
+            "spath": "df0d61967960ec6dd48098972d7f2bba0e2f8f4d4b897d75cb98d717"
+          }
+        },
+        "commit": "08833ad405d60d1b38584360858f3f2cbef2f469f8640abaa25be25cd4e46256e6",
+        "value": 3759981000000
+      },
+      {
+        "features": {
+          "Plain": {
+            "spath": "01ee5e4641a2e5947792bb4449887fc878ad90746d231e35f114db27"
+          }
+        },
+        "commit": "091029823356c684ef3d6c3a40475f51187270aaea7bd425a83b746bb990dc486d",
+        "value": 300000000000
+      }
+    ],
+    "kernels": [
+      {
+        "features": {
+          "Plain": {
+            "fee": 7000000
+          }
+        },
+        "excess": "09f3435cfa72d337a32cac8cc1e5de880cedccbf642e786b5d1d51317fde37d840",
+        "excess_sig": "9b6d50176605c982415bf2d690fed8b044803d40df4ecba6c0f57b53b57b554c11c28404a8ccc0ff1fb2eb78c876da3246d00f85758bd8ed0b9866124707c60e"
+      }
+    ]
+  }
+}
 ```
